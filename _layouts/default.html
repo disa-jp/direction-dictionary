@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% assign tparts = page.title | split: "　" %}{% assign shortname = tparts | last %}
+{% assign tparts = page.title | split: "　" %}{% assign shortname = page.seo_title | default: tparts.last %}
 <title>{% if page.title and page.title != site.title %}{{ shortname }}｜{% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">

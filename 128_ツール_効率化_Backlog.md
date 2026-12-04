@@ -1,8 +1,9 @@
 ---
 number: "128"
 title: "ツール　効率化　Backlog"
+seo_title: "Backlog（ヌーラボ）の使い方｜課題とガントチャートの管理"
 chapter: "ツール"
-description: "タスクの発生源から完了までを「見える化」する、日本で人気のプロジェクト管理ツール"
+description: "Backlogはヌーラボのプロジェクト管理ツール。課題（イシュー）の切り方とガントチャートでの進捗管理の使い方を解説します"
 permalink: /dict/128/
 ---
 
