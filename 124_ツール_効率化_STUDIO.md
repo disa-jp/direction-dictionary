@@ -1,8 +1,9 @@
 ---
 number: "124"
 title: "ツール　効率化　STUDIO"
+seo_title: "STUDIOとは｜ノーコードでできること・できないこと"
 chapter: "ツール"
-description: "「コーディングなし」でWebサイトが作れる。デザイン＝実装となる革命的ツール"
+description: "STUDIO（スタジオ）は、コードを書かずにブラウザ上でWebサイトを作って公開できる日本発のノーコードツール。仕組みと、できること・できないことを解説します"
 permalink: /dict/124/
 ---
 

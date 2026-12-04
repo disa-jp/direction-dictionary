@@ -1,8 +1,9 @@
 ---
 number: "133"
 title: "ツール　AI活用　生成AIツールの選び方と使い分け"
+seo_title: "生成AIツールの選び方｜ChatGPT・Claude・Geminiの使い分け"
 chapter: "ツール"
-description: "「どれが一番賢いか」ではなく「どの工程にどれを使うか」で決める。比較しても再現しない"
+description: "ChatGPT・Claude・Geminiなど生成AIツールの選び方。どれが賢いかではなく、どの工程にどれを使うかで決める考え方と、AIに任せる工程・人が持つ工程の分け方を解説します"
 permalink: /dict/133/
 ---
 
