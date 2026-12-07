@@ -23,6 +23,12 @@
 <meta name="author" content="{{ site.author }}">
 <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/favicon.png' | relative_url }}">
+{% if page.url == "/" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"{{ site.url }}/#website","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":"{{ site.url }}/","inLanguage":"ja","license":"https://creativecommons.org/licenses/by/4.0/","publisher":{"@id":"https://drsp.cc/#organization"}},
+{"@type":"Organization","@id":"https://drsp.cc/#organization","name":"一般社団法人ディレクションサポート協会（DiSA）","alternateName":["DiSA","ディレクションサポート協会"],"url":"https://drsp.cc/","description":"「ディレクションの悩み」の解決をサポートする一般社団法人。","sameAs":["https://x.com/pr_disa","https://note.com/disa_pr","https://www.youtube.com/@2022disa"]}
+]}
+</script>{% endif %}
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e5e5e5;--acc:#0b5fff;--card:#fafafa}
 @media(prefers-color-scheme:dark){:root{--bg:#151517;--fg:#e8e8e8;--mut:#a0a0a0;--line:#303034;--acc:#7aa2ff;--card:#1e1e22}}
