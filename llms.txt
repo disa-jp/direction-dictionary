@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /llms.txt
+---
 # ディレクション辞書（DiSA）
 
 > Webディレクションの実務で使う用語・業務・考え方を、1項目1ページでまとめた日本語の実務辞書。全160項目。一般社団法人ディレクションサポート協会（DiSA）制作。CC BY 4.0（出典明記で商用利用可）。
@@ -22,6 +26,12 @@
 - 採用（9項目）— ディレクター採用の求人票設計から業務委託、キャリア棚卸しデータまで
 - チーム・組織（3項目）— 相談相手の設計、任せ方、プレイングマネージャーへの移行
 
+## 項目一覧
+各項目の要点を1行ずつ並べています（項目ページの「要点まとめ」の1行目と同じ内容）。
+{% assign entries = site.pages | where_exp:"p","p.number" | sort:"number" %}{% assign chapters = "はじめに,AI時代のディレクションについて,企画・プロデュース,情報設計・仕様設計,制作・開発ディレクション,サービス運営・運用,プロモーション,ライティング,ツール,採用,チーム・組織" | split:"," %}{% for ch in chapters %}{% assign group = entries | where:"chapter", ch %}
+### {{ ch }}
+{% for e in group %}- [{{ e.number }} {{ e.title | replace: "　", " ／ " }}]({{ e.url | absolute_url }}): {{ e.description }}
+{% endfor %}{% endfor %}
 ## Docs
 - [目次（全160項目）](https://dic.drsp.cc/)
 - [ソース（GitHub）](https://github.com/disa-jp/direction-dictionary)
