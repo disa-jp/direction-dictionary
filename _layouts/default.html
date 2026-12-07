@@ -26,7 +26,7 @@
 {% if page.url == "/" %}<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"{{ site.url }}/#website","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":"{{ site.url }}/","inLanguage":"ja","license":"https://creativecommons.org/licenses/by/4.0/","publisher":{"@id":"https://drsp.cc/#organization"}},
-{"@type":"Organization","@id":"https://drsp.cc/#organization","name":"一般社団法人ディレクションサポート協会（DiSA）","alternateName":["DiSA","ディレクションサポート協会"],"url":"https://drsp.cc/","description":"「ディレクションの悩み」の解決をサポートする一般社団法人。","sameAs":["https://x.com/pr_disa","https://note.com/disa_pr","https://www.youtube.com/@2022disa"]}
+{"@type":"Organization","@id":"https://drsp.cc/#organization","name":"一般社団法人ディレクションサポート協会（DiSA）","alternateName":["DiSA","ディレクションサポート協会"],"url":"https://drsp.cc/","description":"「ディレクションの悩み」の解決をサポートする一般社団法人。","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"大田区","streetAddress":"山王2-5-6 SANNO BRIDGE","postalCode":"143-0023"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://drsp.cc/inquiry/","availableLanguage":"ja"},"sameAs":["https://x.com/pr_disa","https://note.com/disa_pr","https://www.youtube.com/@2022disa"]}
 ]}
 </script>{% endif %}
 <style>
