@@ -29,42 +29,66 @@
 {"@type":"Organization","@id":"https://drsp.cc/#organization","name":"一般社団法人ディレクションサポート協会（DiSA）","alternateName":["DiSA","ディレクションサポート協会"],"url":"https://drsp.cc/","description":"「ディレクションの悩み」の解決をサポートする一般社団法人。","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"大田区","streetAddress":"山王2-5-6 SANNO BRIDGE","postalCode":"143-0023"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://drsp.cc/inquiry/","availableLanguage":"ja"},"sameAs":["https://x.com/pr_disa","https://note.com/disa_pr","https://www.youtube.com/@2022disa"]}
 ]}
 </script>{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e5e5e5;--acc:#0b5fff;--card:#fafafa}
-@media(prefers-color-scheme:dark){:root{--bg:#151517;--fg:#e8e8e8;--mut:#a0a0a0;--line:#303034;--acc:#7aa2ff;--card:#1e1e22}}
+/* 見た目は drsp.cc と同じパターンB（生成りの紙 × インクの2色・罫線だけ・角丸と影なし）。2026-12-14 */
+:root{--paper:#f2ede4;--duo:#534428;--paper-rgb:242,237,228;--duo-rgb:83,68,40}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85;font-size:16px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:40px}
-.brand{display:inline-flex;align-items:center;gap:11px;color:var(--fg);text-decoration:none}
-.brand .logo{height:21px;width:auto;display:block;flex:none}
-.brand .rule{width:1px;height:18px;background:var(--line);flex:none}
-.brand .name{font-weight:700;font-size:15px;letter-spacing:.01em}
-@media(max-width:420px){.brand{gap:9px}.brand .logo{height:18px}.brand .name{font-size:14px}}
-a{color:var(--acc);overflow-wrap:anywhere}
-h1{font-size:26px;line-height:1.5;margin:0 0 6px}
-h2{font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h4{font-size:17px;margin:36px 0 10px}
-.meta{color:var(--mut);font-size:13px;margin-bottom:32px}
-.summary{background:var(--card);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;padding:4px 20px;margin:24px 0}
-hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+body{margin:0;background:var(--paper);color:var(--duo);font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-weight:500;line-height:1.9;font-size:16px;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+::selection{background:var(--duo);color:var(--paper)}
+header.site{border-bottom:3px solid var(--duo);padding:16px 0}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--duo);text-decoration:none}
+.brand .logo{height:22px;width:auto;display:block;flex:none}
+.brand .logo .st0{fill:currentColor}
+.brand .rule{width:1px;height:18px;background:rgba(var(--duo-rgb),.4);flex:none}
+.brand .name{font-weight:900;font-size:15px;letter-spacing:.02em}
+.hd-en{font-family:Inter,sans-serif;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:420px){.brand{gap:9px}.brand .logo{height:18px}.brand .name{font-size:14px}.hd-en{display:none}}
+.poster{font-family:Inter,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.86;font-size:clamp(40px,12.4vw,124px);margin:48px 0 0;padding-bottom:18px;border-bottom:3px solid var(--duo);white-space:nowrap;overflow:hidden}
+main.wrap{padding-top:40px}
+.poster+main.wrap{padding-top:28px}
+a{color:var(--duo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{background:var(--duo);color:var(--paper);text-decoration:none}
+h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.35;letter-spacing:-.01em;margin:0 0 10px}
+h2{font-weight:900;font-size:22px;line-height:1.5;margin:56px 0 14px;padding-top:14px;border-top:3px solid var(--duo)}
+h4{font-weight:900;font-size:19px;line-height:1.55;margin:48px 0 12px;padding-top:14px;border-top:3px solid var(--duo)}
+strong{font-weight:900}
+.meta{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;margin-bottom:36px;opacity:.85}
+/* 10秒でわかる要点まとめ：インクの面にする */
+article>h4:first-of-type{border-top:0;margin-top:8px;padding:0}
+article>h4:first-of-type+ul{background:var(--duo);color:var(--paper);margin:12px 0 0;padding:22px 26px 22px 46px}
+article>h4:first-of-type+ul li{margin:4px 0}
+article>h4:first-of-type+ul p{margin:0}
+article>h4:first-of-type+ul a{color:var(--paper)}
+article>h4:first-of-type+ul+hr{display:none}
+hr{border:0;border-top:1px solid rgba(var(--duo-rgb),.35);margin:36px 0}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-code{background:var(--card);padding:2px 5px;border-radius:4px;font-size:88%}
-.toc h2{font-size:17px;margin:36px 0 8px}
-.toc ul{padding-left:0;list-style:none}
-.toc li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
-.toc .mid{color:var(--mut);font-size:12px;margin-right:7px}
-.crumb{color:var(--mut);font-size:13px;margin-bottom:10px}
-.crumb a{color:var(--mut)}
-.toc .n{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:10px;font-size:13px}
-.updates{padding-left:0;list-style:none;margin:0 0 8px}
-.updates li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--fg)}
-.updates .n{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:12px;font-size:13px}
-nav.pager{display:flex;justify-content:space-between;gap:16px;margin:48px 0 0;font-size:14px}
-footer.site{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 60px;color:var(--mut);font-size:13px}
-img{max-width:100%}
+th,td{border-bottom:1px solid rgba(var(--duo-rgb),.35);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+th{border-bottom:3px solid var(--duo);font-weight:900}
+code{background:rgba(var(--duo-rgb),.1);padding:2px 5px;font-size:88%}
+blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--duo)}
+img{max-width:100%;display:block}
 .scroll{overflow-x:auto}
+.crumb{font-weight:700;font-size:13px;margin-bottom:14px;opacity:.85}
+.crumb a{text-decoration:none}
+/* 目次 */
+.toc h2{font-size:19px;margin:48px 0 6px}
+.toc ul{padding-left:0;list-style:none;margin:0}
+.toc li{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding:9px 0;border-bottom:1px solid rgba(var(--duo-rgb),.3);font-size:15px;font-weight:700}
+.toc .n{font-family:Inter,sans-serif;font-weight:900;font-variant-numeric:tabular-nums;font-size:13px;min-width:2.6em}
+.toc .mid{font-size:12px;opacity:.75}
+.toc a{text-decoration:none}
+.updates{padding-left:0;list-style:none;margin:0 0 8px}
+.updates li{padding:9px 0;border-bottom:1px solid rgba(var(--duo-rgb),.3);font-size:14px;font-weight:700}
+.updates .n{font-family:Inter,sans-serif;font-weight:900;font-variant-numeric:tabular-nums;margin-right:14px;font-size:12px;letter-spacing:.04em}
+nav.pager{display:flex;justify-content:space-between;gap:24px;margin:64px 0 0;padding-top:18px;border-top:3px solid var(--duo);font-size:14px;font-weight:700}
+nav.pager a{text-decoration:none}
+footer.site{background:var(--duo);color:var(--paper);margin-top:80px;padding:36px 0 64px;font-size:13px;font-weight:700}
+footer.site a{color:var(--paper)}
+footer.site a:hover{background:var(--paper);color:var(--duo)}
 </style>
 {% if site.google_analytics %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
@@ -81,7 +105,9 @@ gtag('js',new Date());gtag('config','{{ site.google_analytics }}');
 <span class="rule"></span>
 <span class="name">ディレクション辞書</span>
 </a>
+<span class="hd-en">Direction Dictionary</span>
 </div></header>
+{% if page.url == "/" %}<div class="wrap"><div class="poster" aria-hidden="true">Dictionary</div></div>{% elsif page.number %}<div class="wrap"><div class="poster" aria-hidden="true">No.{{ page.number }}</div></div>{% endif %}
 <main class="wrap">{{ content }}</main>
 <footer class="site"><div class="wrap">
 <p>制作: <a href="{{ site.org_url }}">{{ site.author }}</a>／ソース: <a href="https://github.com/disa-jp/direction-dictionary">GitHub</a></p>
