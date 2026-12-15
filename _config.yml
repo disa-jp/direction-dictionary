@@ -7,7 +7,7 @@ author: 一般社団法人ディレクションサポート協会（DiSA）
 org_url: https://drsp.cc/
 
 # OGP/Twitterカードの画像（1200x630）
-ogp_image: https://dic.drsp.cc/assets/ogp.webp
+ogp_image: https://dic.drsp.cc/assets/ogp.webp?v=20261215
 
 # GA4の測定ID（G-XXXXXXXXXX）。空のあいだはタグを出力しない
 google_analytics: "G-ZF7KNVZYPV"
