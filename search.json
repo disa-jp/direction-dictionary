@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{% assign entries = site.pages | where_exp:"p","p.number" | sort:"number" %}[
+{% for e in entries %}{% assign ps = e.title | split: "　" %}{% assign n = site.data.nayami[e.number] %}{"no":{{ e.number | jsonify }},"t":{{ ps | last | jsonify }},"mid":{% if ps.size > 2 %}{{ ps[1] | jsonify }}{% else %}""{% endif %},"ch":{{ e.chapter | jsonify }},"d":{{ e.description | jsonify }},"u":{{ e.url | relative_url | jsonify }},"ny":{% if n.nayami %}{{ n.nayami | jsonify }}{% else %}[]{% endif %},"kw":{% if n.kw %}{{ n.kw | jsonify }}{% else %}[]{% endif %}}{% unless forloop.last %},
+{% endunless %}{% endfor %}
+]

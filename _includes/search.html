@@ -1,0 +1,137 @@
+<section class="nayami" aria-labelledby="nayami-h">
+<h2 id="nayami-h">悩みから引く</h2>
+<p class="nayami-lead">用語がわからなくても大丈夫です。いま困っていることをそのまま書いてください。</p>
+<form class="nayami-form" role="search" onsubmit="return false">
+<label for="nayami-q" class="sr">いま困っていること</label>
+<input id="nayami-q" type="search" placeholder="例：クライアントが決めてくれない" autocomplete="off" enterkeyhint="search" maxlength="100">
+</form>
+<div class="nayami-ex"><span>例：</span>
+<button type="button">仕様があとから何度も変わる</button>
+<button type="button">デザイナーに意図が伝わらない</button>
+<button type="button">見積もりの出し方がわからない</button>
+<button type="button">AIを仕事にどう使えばいいかわからない</button>
+</div>
+<ol class="nayami-res" aria-live="polite"></ol>
+<p class="nayami-none" hidden>ぴったりの項目が見つかりませんでした。言い方を変えて試すか、<a href="{{ '/contact/' | relative_url }}">その悩みを送ってください</a>。届いた悩みは次に書く項目の候補にします。</p>
+</section>
+<style>
+.nayami{margin:8px 0 0}
+.nayami .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nayami-lead{margin:0 0 14px;font-size:15px}
+.nayami-form input{width:100%;font:inherit;font-weight:700;font-size:18px;color:var(--duo);background:transparent;border:3px solid var(--duo);border-radius:0;padding:14px 16px;-webkit-appearance:none;appearance:none}
+.nayami-form input::placeholder{color:rgba(var(--duo-rgb),.45)}
+.nayami-form input:focus{outline:none;background:rgba(var(--duo-rgb),.06)}
+.nayami-ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:13px;font-weight:700}
+.nayami-ex button{font:inherit;color:var(--duo);background:transparent;border:1px solid var(--duo);border-radius:0;padding:4px 10px;cursor:pointer}
+.nayami-ex button:hover{background:var(--duo);color:var(--paper)}
+.nayami-res{list-style:none;padding:0;margin:20px 0 0}
+.nayami-res li{border-bottom:1px solid rgba(var(--duo-rgb),.3)}
+.nayami-res li:first-child{border-top:3px solid var(--duo)}
+.nayami-res a{display:block;padding:14px 0;text-decoration:none}
+.nayami-res a:hover{background:rgba(var(--duo-rgb),.08);color:var(--duo)}
+.nayami-res .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-weight:900;font-size:17px}
+.nayami-res .n{font-family:Inter,sans-serif;font-size:13px;min-width:2.6em}
+.nayami-res .mid{font-size:12px;font-weight:700;opacity:.75}
+.nayami-res .why{margin:4px 0 0 calc(2.6em + 10px);font-size:13px;font-weight:700;opacity:.8}
+.nayami-res .d{margin:4px 0 0 calc(2.6em + 10px);font-size:14px;line-height:1.7}
+.nayami-res mark{background:var(--duo);color:var(--paper);padding:0 2px}
+.nayami-none{margin:20px 0 0;padding:16px 0;border-top:3px solid var(--duo);font-size:14px;font-weight:700}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('nayami-q'),list=document.querySelector('.nayami-res'),none=document.querySelector('.nayami-none');
+  var items=null,idf={},loading=null,sent={},timer=null;
+
+  // 全角/半角・大文字小文字・記号をそろえる
+  function norm(s){return (s||'').normalize('NFKC').toLowerCase().replace(/[\s、。，．,.!?！？「」『』（）()・：:；;\/／〜~ー―-]+/g,'');}
+  // 2文字ずつに区切る（日本語は単語の区切りがないため）。ひらがなで始まる組と助詞で終わる組（「に任」「算が」など）は捨て、送りがなの組（「任せ」など）は軽く、漢字は1文字でも弱く数える。項目の側はひらがなだけの組も持つ（ひらがなだけの入力のため）
+  var HIRA=/^[\u3041-\u309f]+$/,KANJI=/[\u4e00-\u9fff]/,PART=/[がをにはでともへやの]/;
+  function grams(s,full){
+    s=norm(s);var g={},any={};
+    if(s.length===1){g[s]=1;return g;}
+    for(var i=0;i<s.length-1;i++){var b=s.substr(i,2);any[b]=1;if(full&&HIRA.test(b)){g[b]=1;continue;}if(HIRA.test(b)||HIRA.test(b[0])||PART.test(b[1]))continue;g[b]=HIRA.test(b[1])?0.5:1;}
+    for(var j=0;j<s.length;j++)if(KANJI.test(s[j]))g['u:'+s[j]]=0.35;
+    return Object.keys(g).length?g:any;
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function load(){
+    if(loading)return loading;
+    loading=fetch('{{ "/search.json" | relative_url }}').then(function(r){return r.json();}).then(function(data){
+      var df={};
+      data.forEach(function(it){
+        it.gT=grams(it.t+it.mid,1);it.gK=grams(it.kw.join(' '),1);it.gD=grams(it.d+it.ch,1);
+        it.gN=it.ny.map(function(n){return grams(n,1);});
+        var all={};[it.gT,it.gK,it.gD].concat(it.gN).forEach(function(g){for(var k in g)all[k]=1;});
+        it.raw=norm(it.t+it.mid+it.d+it.kw.join('')+it.ny.join(''));it.gA=all;for(var k in all)df[k]=(df[k]||0)+1;
+      });
+      for(var k in df)idf[k]=Math.log((data.length+1)/(df[k]+0.5));
+      items=data;return data;
+    });
+    return loading;
+  }
+
+  function score(q){
+    var qg=grams(q),keys=Object.keys(qg),tot=0,nq=norm(q);
+    keys.forEach(function(k){tot+=(idf[k]||0)*qg[k];});
+    if(!tot)return [];
+    // ひらがなだけの入力は、その言葉をそのまま含む項目だけにする
+    var pool=HIRA.test(nq)?items.filter(function(it){return it.raw.indexOf(nq)>=0;}):items;
+    var res=pool.map(function(it){
+      var base=0;
+      keys.forEach(function(k){
+        var w=(idf[k]||0)*qg[k];if(!w)return;
+        var f=it.gT[k]?1.6:it.gK[k]?1.1:it.gD[k]?0.7:0;
+        if(!f){for(var i=0;i<it.gN.length;i++)if(it.gN[i][k]){f=0.9;break;}}
+        base+=w*f;
+      });
+      // いちばん近い悩み文
+      var best=0,bi=-1;
+      it.gN.forEach(function(g,i){var s=0;keys.forEach(function(k){if(g[k])s+=(idf[k]||0)*qg[k];});if(s>best){best=s;bi=i;}});
+      return {it:it,s:(base/tot)*0.6+(best/tot)*0.4,why:bi>=0&&best/tot>0.3?it.ny[bi]:''};
+    }).filter(function(r){return r.s>0.2;}).sort(function(a,b){return b.s-a.s;});
+    if(!res.length)return res;
+    // 1位から大きく離れたものは出さない
+    return res.filter(function(r){return r.s>=res[0].s*0.45;}).slice(0,6);
+  }
+
+  // 入力と重なる部分に印を付ける
+  function hl(text,q){
+    var qg=grams(q),n=text.length,on=new Array(n);
+    for(var i=0;i<n-1;i++){var b=norm(text.substr(i,2));if(b.length===2&&qg[b]&&!HIRA.test(b)){on[i]=on[i+1]=1;}}
+    var out='',open=false;
+    for(var j=0;j<n;j++){if(on[j]&&!open){out+='<mark>';open=true;}if(!on[j]&&open){out+='</mark>';open=false;}out+=esc(text[j]);}
+    return out+(open?'</mark>':'');
+  }
+
+  function track(q,hits){
+    if(typeof gtag!=='function'||sent[q])return;sent[q]=1;
+    gtag('event','search',{search_term:q,nayami_hits:hits});
+  }
+
+  function run(){
+    var q=box.value.trim();
+    clearTimeout(timer);
+    if(!q){list.innerHTML='';none.hidden=true;history.replaceState(null,'',location.pathname);return;}
+    load().then(function(){
+      var res=score(q);
+      list.innerHTML=res.map(function(r){
+        var it=r.it;
+        return '<li><a href="'+it.u+'" data-no="'+it.no+'"><span class="hd"><span class="n">'+it.no+'</span>'+(it.mid?'<span class="mid">'+esc(it.mid)+'</span>':'')+'<span>'+hl(it.t,q)+'</span></span>'+
+          (r.why?'<p class="why">こんな悩みに：'+hl(r.why,q)+'</p>':'')+'<p class="d">'+esc(it.d)+'</p></a></li>';
+      }).join('');
+      none.hidden=res.length>0;
+      history.replaceState(null,'','?q='+encodeURIComponent(q));
+      timer=setTimeout(function(){track(q,res.length);},1500);
+    });
+  }
+
+  box.addEventListener('input',run);
+  box.addEventListener('focus',load,{once:true});
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(timer);var q=box.value.trim();if(q&&items){track(q,list.children.length);}}});
+  document.querySelectorAll('.nayami-ex button').forEach(function(b){b.addEventListener('click',function(){box.value=b.textContent;run();});});
+  list.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&typeof gtag==='function')gtag('event','select_content',{content_type:'nayami_result',item_id:a.dataset.no,search_term:box.value.trim()});});
+  var q0=new URLSearchParams(location.search).get('q');
+  if(q0){box.value=q0.slice(0,100);run();}
+})();
+</script>

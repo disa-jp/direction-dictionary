@@ -1,3 +1,4 @@
-# ビルド時に scripts/gen_updates.py が生成する
-_data/
+# ビルド時に scripts/gen_updates.py が生成する（_data/nayami.yml は手で管理するので対象外にしない）
+_data/lastmod.yml
+_data/updates.yml
 _site/
