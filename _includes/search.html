@@ -29,11 +29,13 @@
 .nayami-res li:first-child{border-top:3px solid var(--duo)}
 .nayami-res a{display:block;padding:14px 0;text-decoration:none}
 .nayami-res a:hover{background:rgba(var(--duo-rgb),.08);color:var(--duo)}
-.nayami-res .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-weight:900;font-size:17px}
-.nayami-res .n{font-family:Inter,sans-serif;font-size:13px;min-width:2.6em}
+.nayami-res .hd{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:0 10px;font-weight:900;font-size:17px}
+.nayami-res .hd>*{grid-column:2}
+.nayami-res .hd>.n{grid-column:1;grid-row:1}
+.nayami-res .n{font-family:Inter,sans-serif;font-size:13px}
 .nayami-res .mid{font-size:12px;font-weight:700;opacity:.75}
-.nayami-res .why{margin:4px 0 0 calc(2.6em + 10px);font-size:13px;font-weight:700;opacity:.8}
-.nayami-res .d{margin:4px 0 0 calc(2.6em + 10px);font-size:14px;line-height:1.7}
+.nayami-res .why{margin:4px 0 0 54px;font-size:13px;font-weight:700;opacity:.8}
+.nayami-res .d{margin:4px 0 0 54px;font-size:14px;line-height:1.7}
 .nayami-res mark{background:var(--duo);color:var(--paper);padding:0 2px}
 .nayami-none{margin:20px 0 0;padding:16px 0;border-top:3px solid var(--duo);font-size:14px;font-weight:700}
 </style>
@@ -117,7 +119,7 @@
       var res=score(q);
       list.innerHTML=res.map(function(r){
         var it=r.it;
-        return '<li><a href="'+it.u+'" data-no="'+it.no+'"><span class="hd"><span class="n">'+it.no+'</span>'+(it.mid?'<span class="mid">'+esc(it.mid)+'</span>':'')+'<span>'+hl(it.t,q)+'</span></span>'+
+        return '<li><a href="'+it.u+'" data-no="'+it.no+'"><span class="hd"><span class="n">'+it.no+'</span>'+(it.mid?'<span class="mid">'+esc(it.mid)+'</span>':'')+'<span class="t">'+hl(it.t,q)+'</span></span>'+
           (r.why?'<p class="why">こんな悩みに：'+hl(r.why,q)+'</p>':'')+'<p class="d">'+esc(it.d)+'</p></a></li>';
       }).join('');
       none.hidden=res.length>0;
