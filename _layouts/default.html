@@ -68,6 +68,16 @@ hr{border:0;border-top:1px solid rgba(var(--duo-rgb),.35);margin:36px 0}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid rgba(var(--duo-rgb),.35);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
 th{border-bottom:3px solid var(--duo);font-weight:900}
+/* 3列以上の表は、スマホでは1行ずつ縦に並べる（列が細くなり1文字ずつ折り返すのを防ぐ） */
+@media(max-width:640px){
+table.stack thead{display:none}
+table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr{border-bottom:1px solid rgba(var(--duo-rgb),.35);padding:14px 0}
+table.stack tr:first-child{border-top:3px solid var(--duo)}
+table.stack td{border:0;padding:3px 0}
+table.stack td:first-child{font-weight:900;font-size:16px;padding-bottom:6px}
+table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:900;font-size:12px;opacity:.7}
+}
 code{background:rgba(var(--duo-rgb),.1);padding:2px 5px;font-size:88%}
 blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--duo)}
 img{max-width:100%;display:block}
@@ -114,4 +124,12 @@ gtag('js',new Date());gtag('config','{{ site.google_analytics }}');
 <p><a href="{{ '/about/' | relative_url }}">この辞書について</a>／<a href="{{ '/contact/' | relative_url }}">お問い合わせ</a>／<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a></p>
 <p>本辞書は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。出典を明記すれば、商用利用を含めて自由に利用できます。</p>
 </div></footer>
+<script>
+document.querySelectorAll('main table').forEach(function(t){
+  var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});
+  if(h.length<3)return;
+  t.classList.add('stack');
+  t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute('data-label',h[i])})});
+});
+</script>
 </body></html>
